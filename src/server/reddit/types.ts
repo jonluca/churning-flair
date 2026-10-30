@@ -24,8 +24,5 @@ export interface RedditClientConfig {
   clientSecret: string;
   redirectUri: string;
   subreddit: string;
-  modUsername: string;
-  modPassword: string;
-  modScriptId: string;
-  modScriptSecret: string;
+  modRefreshToken: string;
 }

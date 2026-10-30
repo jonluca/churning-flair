@@ -63,23 +63,26 @@ export class RedditClient {
 
   async getModAccessToken(): Promise<RedditTokenResponse> {
     const params = new URLSearchParams({
-      grant_type: "password",
-      username: this.config.modUsername,
-      password: this.config.modPassword,
+      grant_type: "refresh_token",
+      refresh_token: this.config.modRefreshToken,
     });
 
     const response = await fetch(RedditClient.TOKEN_URL, {
       method: "POST",
       headers: {
-        Authorization: this.createBasicAuth(this.config.modScriptId, this.config.modScriptSecret),
+        Authorization: this.createBasicAuth(this.config.clientId, this.config.clientSecret),
         "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": "web:churning-flair:0.1.0 (by /u/ChurningMod)",
       },
       body: params,
     });
 
     const data = await response.json();
     if (!response.ok || !data.access_token) {
-      throw new Error(`Failed to get mod access token: ${data.error}`);
+      throw new Error("Failed to refresh moderator access token");
+    }
+    if (typeof data.scope !== "string" || !data.scope.split(/\s+/).includes("modflair")) {
+      throw new Error("Moderator authorization is missing the modflair permission");
     }
 
     return data as RedditTokenResponse;

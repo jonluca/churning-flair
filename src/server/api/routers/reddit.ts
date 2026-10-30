@@ -9,10 +9,7 @@ const redditClient = new RedditClient({
   clientSecret: env.REDDIT_CLIENT_SECRET,
   redirectUri: env.REDDIT_REDIRECT_URI,
   subreddit: env.REDDIT_SUBREDDIT,
-  modUsername: env.MOD_USERNAME,
-  modPassword: env.MOD_PASSWORD,
-  modScriptId: env.MOD_SCRIPT_ID,
-  modScriptSecret: env.MOD_SCRIPT_SECRET,
+  modRefreshToken: env.MOD_REFRESH_TOKEN,
 });
 
 export const redditRouter = createTRPCRouter({

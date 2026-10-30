@@ -12,10 +12,7 @@ export const env = createEnv({
     REDDIT_CLIENT_SECRET: z.string(),
     REDDIT_REDIRECT_URI: z.string(),
     REDDIT_SUBREDDIT: z.string(),
-    MOD_USERNAME: z.string(),
-    MOD_PASSWORD: z.string(),
-    MOD_SCRIPT_ID: z.string(),
-    MOD_SCRIPT_SECRET: z.string(),
+    MOD_REFRESH_TOKEN: z.string().min(1),
   },
 
   /**
@@ -40,10 +37,7 @@ export const env = createEnv({
     REDDIT_REDIRECT_URI:
       process.env.REDDIT_REDIRECT_URI ||
       (process.env.NODE_ENV === "production" ? "https://www.rchurning.com/redirect" : "http://localhost:3000/redirect"),
-    MOD_USERNAME: process.env.MOD_USERNAME || "ChurningMod",
-    MOD_PASSWORD: process.env.MOD_PASSWORD,
-    MOD_SCRIPT_ID: process.env.MOD_SCRIPT_ID || "oznbaimFTnztguB3wagUKw",
-    MOD_SCRIPT_SECRET: process.env.MOD_SCRIPT_SECRET,
+    MOD_REFRESH_TOKEN: process.env.MOD_REFRESH_TOKEN,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially
